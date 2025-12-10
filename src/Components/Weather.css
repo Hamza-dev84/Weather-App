@@ -1,0 +1,233 @@
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.weather {
+ 
+  width: 90%;
+  max-width: 400px;
+  border-radius: 20px;
+  padding: 1rem;
+  margin: auto;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  color: white;
+  animation: fadeIn 0.8s ease-in-out;
+  transition: transform 0.3s ease;
+}
+
+.weather:hover {
+  transform: translateY(-6px);
+}
+
+
+.searchBar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+#inputId {
+  flex: 1;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  backdrop-filter: blur(6px);
+  transition: 0.3s;
+}
+
+#inputId::placeholder {
+  color: #ddd;
+}
+
+#inputId:focus {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.searchBtn .btn {
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  padding: 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  color: white;
+  font-size: 1rem;
+  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.searchBtn .btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+  
+}
+
+
+.weatherImage img {
+  width: 9em;
+  height: 9em;
+  animation: float 4s ease-in-out infinite;
+}
+
+
+.temp h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+
+.city h3 {
+  font-size: 1.4rem;
+  font-weight: 500;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+
+.column {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.column .inColumn {
+
+  flex: 1 1 45%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 10px;
+  border-radius: 15px;
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s;
+}
+
+.column .inColumn:hover {
+  transform: translateY(-5px) scale(1.05);
+}
+
+.inColumn .columnImg {
+  width: 2.5em;
+  height: 2.5em;
+}
+
+.coloumnInfo p:first-child {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.coloumnInfo p:last-child {
+  font-size: 0.85rem;
+  color: #eee;
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+
+@media (max-width: 500px) {
+  .weather {
+    padding: 18px;
+  }
+
+  .temp h1 {
+    font-size: 2.4rem;
+  }
+
+  .weatherImage img {
+    width: 7em;
+    height: 7em;
+  }
+
+  .column {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+
+
+
+@media (max-width: 768px) {
+  .weather {
+    max-width: 90%;
+    padding: 0.5rem;
+  }
+
+  .temp h1 {
+    font-size: 2rem;
+  }
+
+  .city h3 {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .searchBar {
+    flex-wrap: wrap;  
+    gap: 8px;
+  }
+
+  #inputId {
+    width: 100%;     
+    font-size: 0.9rem;
+  }
+
+  .searchBtn .btn {
+    width: 100%;    
+    padding: 10px;
+    border-radius: 10px;  
+  }
+
+
+  .column {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .inColumn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
